@@ -1,0 +1,614 @@
+/* =================================
+   1. GLOBAL DESIGN
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    color: #682c40;
+    background: linear-gradient(135deg, #ffeaf0, #f9dce7);
+    min-height: 100vh;
+}
+
+#app {
+    min-height: 100svh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+}
+
+.screen {
+    position: relative;
+    width: min(100%, 450px);
+    padding: 36px 25px;
+    text-align: center;
+
+    background: linear-gradient(145deg, #fffaf9, #fff0f3);
+    border: 1px solid #f6d4df;
+    border-radius: 22px;
+
+    box-shadow: 0 15px 40px rgba(130, 55, 80, 0.13);
+    overflow: hidden;
+}
+
+.screen.hidden {
+    display: none !important;
+}
+
+/* Typography */
+
+h1 {
+    color: #a02750;
+    font-size: clamp(1.7rem, 7vw, 2.2rem);
+    line-height: 1.3;
+    margin-bottom: 18px;
+}
+
+p {
+    color: #79515e;
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 25px;
+}
+
+/* Buttons */
+
+button {
+    min-height: 49px;
+    width: min(100%, 300px);
+    padding: 14px 22px;
+    margin: 8px auto;
+
+    display: block;
+
+    border: none;
+    border-radius: 30px;
+
+    background: linear-gradient(135deg, #d72b69, #aa174e);
+    color: white;
+
+    font-family: Georgia, serif;
+    font-size: 1rem;
+
+    cursor: pointer;
+    box-shadow: 0 5px 12px rgba(160, 30, 75, 0.16);
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(160, 30, 75, 0.2);
+}
+
+/* =================================
+   2. WELCOME SCREEN
+================================= */
+
+#welcome:not(.hidden) {
+    min-height: calc(100svh - 32px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: radial-gradient(circle at top, #fff, #ffe2eb 75%);
+}
+
+#welcome h1 {
+    font-size: clamp(2.1rem, 9vw, 2.8rem);
+    margin-bottom: 10px;
+}
+
+#welcome p {
+    font-size: 1.05rem;
+}
+
+/* Envelope */
+
+.envelope-wrap {
+    width: min(230px, 75vw);
+    height: 150px;
+    margin: 0 auto 35px;
+    perspective: 900px;
+}
+
+.envelope {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    background: #ee9db5;
+    border-radius: 8px;
+
+    box-shadow: 0 12px 25px rgba(120, 40, 65, 0.2);
+}
+
+/* Letter */
+
+.envelope-letter {
+    position: absolute;
+    left: 9%;
+    bottom: 6%;
+
+    width: 82%;
+    height: 88%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    background: #fffaf1;
+    color: #a02750;
+    border-radius: 5px;
+
+    z-index: 2;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.75s ease;
+}
+
+.envelope-letter span:first-child {
+    font-size: 0.85rem;
+}
+
+.envelope-letter span:last-child {
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+/* Envelope front */
+
+.envelope-pocket {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(145deg, #f0adc0, #db7998);
+
+    clip-path: polygon(
+        0 0,
+        50% 58%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+
+    z-index: 3;
+}
+
+/* Envelope flap */
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+
+    background: #d985a0;
+
+    clip-path: polygon(
+        0 0,
+        50% 58%,
+        100% 0
+    );
+
+    transform-origin: top;
+    backface-visibility: hidden;
+    z-index: 4;
+
+    transition: transform 0.6s ease;
+}
+
+/* Opening animation */
+
+.envelope.opening .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+.envelope.opening .envelope-letter {
+    transform: translateY(-75px);
+}
+
+#welcome button {
+    margin-top: 5px;
+}
+
+/* =================================
+   3. APOLOGY LETTER
+================================= */
+
+#letter:not(.hidden) {
+    background:
+        linear-gradient(90deg, rgba(180, 120, 90, 0.04), transparent 12%),
+        linear-gradient(145deg, #fffdf5, #fff5e9);
+
+    border: 1px solid #eddfc9;
+    border-radius: 7px;
+
+    padding: 38px 27px;
+    text-align: left;
+
+    box-shadow: 0 12px 30px rgba(100, 60, 40, 0.13);
+}
+
+#letter::before {
+    content: "";
+    display: block;
+    width: 55px;
+    height: 3px;
+    background: #df9eae;
+    margin-bottom: 24px;
+    border-radius: 5px;
+}
+
+#letter h1 {
+    color: #9d2049;
+    font-size: 1.9rem;
+}
+
+#letter p {
+    line-height: 2;
+    font-size: 1.04rem;
+}
+
+#letter button {
+    margin: 25px auto 0;
+}
+
+/* =================================
+   4. MEMORIES
+================================= */
+
+#memories {
+    background: linear-gradient(145deg, #fffafa, #ffedf2);
+}
+
+#memories h1 {
+    color: #a02750;
+}
+
+.memories-intro {
+    font-size: 0.95rem;
+}
+
+.memory-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 25px 0;
+}
+
+.memory-card {
+    position: relative;
+
+    background: linear-gradient(135deg, #fff, #ffeaf0);
+
+    border: 1px solid #f5d0dc;
+    border-left: 4px solid #df829f;
+    border-radius: 14px;
+
+    padding: 20px;
+    text-align: left;
+
+    box-shadow: 0 5px 14px rgba(140, 60, 85, 0.08);
+}
+
+.memory-number {
+    display: block;
+
+    width: 38px;
+    height: 38px;
+    line-height: 38px;
+
+    text-align: center;
+    border-radius: 50%;
+
+    background: #fbd1df;
+    color: #a02750;
+
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.memory-card h2 {
+    color: #8c304f;
+    font-size: 1.08rem;
+    margin-bottom: 8px;
+}
+
+.memory-card p {
+    font-size: 0.94rem;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* =================================
+   5. FINAL QUESTION
+================================= */
+
+#ending {
+    background: radial-gradient(circle at top, #fff, #ffe9f0);
+}
+
+#ending h1 {
+    font-size: 2rem;
+}
+
+#ending p {
+    line-height: 1.9;
+    margin-bottom: 28px;
+}
+
+#forgive {
+    background: linear-gradient(135deg, #d72b69, #a9164c);
+}
+
+#notForgive {
+    background: linear-gradient(135deg, #947984, #76616c);
+    box-shadow: none;
+}
+
+/* =================================
+   6. FINAL RESPONSES
+================================= */
+
+#forgiven,
+#notForgiven {
+    padding-top: 45px;
+    padding-bottom: 45px;
+}
+
+#forgiven {
+    background: linear-gradient(145deg, #fff8fa, #ffe4ed);
+}
+
+#forgiven h1 {
+    color: #b51f56;
+}
+
+#notForgiven {
+    background: linear-gradient(145deg, #fffaf8, #f6e8eb);
+}
+
+#notForgiven h1 {
+    color: #79515e;
+}
+
+#forgiven p,
+#notForgiven p {
+    line-height: 1.9;
+}
+
+/* Anime illustration */
+
+.forgiveness-art {
+    display: block;
+
+    width: min(100%, 280px);
+    max-height: 350px;
+
+    object-fit: cover;
+
+    margin: 20px auto;
+    border-radius: 16px;
+
+    box-shadow: 0 10px 25px rgba(100, 40, 65, 0.15);
+}
+
+/* =================================
+   7. SCREEN TRANSITIONS
+================================= */
+
+.screen:not(.hidden) {
+    animation: screenEnter 0.5s ease both;
+}
+
+@keyframes screenEnter {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =================================
+   8. MOBILE ADJUSTMENTS
+================================= */
+
+@media (max-width: 380px) {
+
+    #app {
+        padding: 10px;
+    }
+
+    .screen {
+        padding: 27px 18px;
+    }
+
+    #welcome h1 {
+        font-size: 2rem;
+    }
+
+    .memory-card {
+        padding: 16px;
+    }
+
+    .forgiveness-art {
+        max-height: 290px;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+/* =================================
+   DECORATIVE HEARTS AND FLOWERS
+================================= */
+
+#welcome,
+#memories,
+#ending,
+#forgiven,
+#notForgiven,
+#letter {
+    isolation: isolate;
+}
+
+/* Keep the actual content above decorations */
+.screen > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Welcome screen decorations */
+#welcome::before {
+    content: "♡  ✿  ♡";
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    color: #df83a2;
+    font-size: 27px;
+    opacity: 0.8;
+    animation: floatDecor 4s ease-in-out infinite;
+}
+
+#welcome::after {
+    content: "✿  ♡";
+    position: absolute;
+    bottom: 17px;
+    left: 18px;
+    color: #e8a0b5;
+    font-size: 30px;
+    opacity: 0.8;
+}
+
+/* Letter decoration */
+#letter::after {
+    content: "♡";
+    position: absolute;
+    bottom: 12px;
+    right: 18px;
+    color: #dc8ca5;
+    font-size: 30px;
+}
+
+/* Memories decorations */
+#memories::before {
+    content: "✿  ♡  ✧";
+    position: absolute;
+    top: 15px;
+    right: 16px;
+    color: #df83a2;
+    font-size: 25px;
+}
+
+#memories::after {
+    content: "♡  ❀";
+    position: absolute;
+    bottom: 12px;
+    left: 17px;
+    color: #dc8ca5;
+    font-size: 29px;
+}
+
+.memory-card {
+    padding-right: 48px;
+}
+
+.memory-card::after {
+    content: "♡";
+    position: absolute;
+    top: 17px;
+    right: 15px;
+    color: #e783a2;
+    font-size: 25px;
+}
+
+/* Final question decorations */
+#ending::before {
+    content: "♡";
+    position: absolute;
+    top: 12px;
+    right: 22px;
+    color: #e18ba8;
+    font-size: 34px;
+}
+
+#ending::after {
+    content: "✿  ♡  ✿";
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #df83a2;
+    font-size: 27px;
+}
+
+/* Forgiveness screen decorations */
+#forgiven::before {
+    content: "♡  ✿  ♡";
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    color: #df83a2;
+    font-size: 27px;
+}
+
+#forgiven::after {
+    content: "❀  ♥  ❀";
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #e18ba8;
+    font-size: 30px;
+}
+
+/* Respectful response decorations */
+#notForgiven::before {
+    content: "♡  ✧";
+    position: absolute;
+    top: 14px;
+    right: 18px;
+    color: #d69bad;
+    font-size: 27px;
+}
+
+#notForgiven::after {
+    content: "♡  ✿";
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #d69bad;
+    font-size: 28px;
+}
+
+/* Gentle floating movement */
+@keyframes floatDecor {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}

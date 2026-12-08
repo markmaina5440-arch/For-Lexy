@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For Lexy ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main id="app">
+
+        <!-- Welcome screen -->
+<section id="welcome" class="screen">
+
+    <div class="envelope-wrap">
+        <div class="envelope" id="envelope">
+
+            <div class="envelope-letter">
+                <span>A little note</span>
+                <span>For you ❤️</span>
+            </div>
+
+            <div class="envelope-flap"></div>
+            <div class="envelope-pocket"></div>
+
+        </div>
+    </div>
+
+    <h1>For Lexy ❤️</h1>
+
+    <p>I have something to tell you...</p>
+
+    <button id="openLetter">
+        Open my letter 💌
+    </button>
+
+</section>
+
+        <!-- Apology letter -->
+        <section id="letter" class="screen hidden">
+            <h1>Dear Lexy,</h1>
+
+            <p>
+               There are some things I should have said and done differently.
+I want you to know that I'm genuinely sorry for how I treated you and for the hurt I caused. I should have communicated better instead of reacting the way I did.
+            </p>
+
+            <button id="nextToMemories">
+                Continue ❤️
+            </button>
+        </section>
+
+        <!-- Memories -->
+<section id="memories" class="screen hidden">
+
+    <h1>Some memories... ❤️</h1>
+
+    <p class="memories-intro">
+        There are little moments I still appreciate though we have had our differences.
+    </p>
+
+    <div class="memory-list">
+
+        <article class="memory-card">
+            <span class="memory-number">01</span>
+            <h2>A moment I remember</h2>
+            <p>I remember those moments when we were together, laughing and sharing stories. You loved teasing me, and I loved it. You also made my days brighter.</p>
+        </article>
+
+        <article class="memory-card">
+            <span class="memory-number">02</span>
+            <h2>Something I appreciate</h2>
+            <p>I truly appreciate everything you've done for me. You've been there through difficult times, and you've never made me feel judged, even when we've had disagreements. I don't take that for granted. I know I also need to work on how I behave and respond when things get difficult. 💕</p>
+        </article>
+
+        <article class="memory-card">
+            <span class="memory-number">03</span>
+            <h2>Something I've learned</h2>
+            <p>This experience has taught me the importance of communication and understanding. I shouldn't judge someone without understanding their perspective or knowing the reasons behind their actions. I have to learn to communicate instead of making assumptions.</p>
+        </article>
+
+    </div>
+
+    <button id="nextToEnding">
+        One last thing...🫣🫣🫣
+    </button>
+
+</section>
+        <!-- Final question -->
+        <section id="ending" class="screen hidden">
+            <h1>Can you forgive me❤️?</h1>
+
+            <p>
+                I understand if you need time. I just wanted to sincerely apologise for my actions. I know that rebuilding trust takes more than words, and I'll work on showing that through my actions.</p>
+            <button id="forgive">
+                I forgive you ❤️
+            </button>
+
+            <button id="notForgive">
+                I'm not forgiving you
+            </button>
+        </section>
+
+        <!-- Forgiveness response -->
+<section id="forgiven" class="screen hidden">
+
+    <h1>Thank you, Lexy ❤️</h1>
+
+    <img
+        src="lexy-hug-illustration.png"
+        alt="Two anime characters sharing a gentle hug"
+        class="forgiveness-art"
+    >
+
+    <p>I'll let my actions speak louder than my promises.</p>
+
+</section>
+
+        <!-- Other response -->
+        <section id="notForgiven" class="screen hidden">
+            <h1>I understand.</h1>
+            <p>Thank you for reading my letter. I'll respect your decision.</p>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
